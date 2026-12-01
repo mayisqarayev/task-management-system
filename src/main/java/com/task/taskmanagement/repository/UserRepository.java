@@ -19,5 +19,7 @@ public interface UserRepository extends JpaRepository<UserEntity, Integer> {
     boolean existsByEmail(String email);
     boolean existsByEmailAndIdNot(String email, Integer id);
     Optional<UserEntity> findByIdAndIsEnabledTrue(Integer id);
+    @EntityGraph(attributePaths = {"roles", "roles.role"})
+    Optional<UserEntity> findByUsernameAndIsEnabledTrue(String username);
     Page<UserEntity> findAllByIsEnabledTrue(Pageable pageable);
 }

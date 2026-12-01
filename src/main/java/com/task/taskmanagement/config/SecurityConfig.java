@@ -31,7 +31,7 @@ public class SecurityConfig {
         httpSecurity
                 .csrf(AbstractHttpConfigurer::disable)
                 .authorizeHttpRequests(auth -> auth
-                        .requestMatchers(HttpMethod.GET, "/api/users/{id}").permitAll()
+                        .requestMatchers(HttpMethod.POST, "/api/users/register").permitAll()
                         .anyRequest().authenticated()
                 )
                 .formLogin(Customizer.withDefaults())
@@ -39,23 +39,4 @@ public class SecurityConfig {
 
         return httpSecurity.build();
     }
-
-    @Bean
-    public UserDetailsService users() {
-
-        UserDetails userFirst = User.builder()
-                .username("mayis")
-                .password(passwordEncoder().encode("2005"))
-                .roles("ADMIN")
-                .build();
-
-        UserDetails userSecond = User.builder()
-                .username("leman")
-                .password(passwordEncoder().encode("2004"))
-                .roles("USER")
-                .build();
-
-        return new InMemoryUserDetailsManager(userFirst, userSecond);
-    }
-
 }

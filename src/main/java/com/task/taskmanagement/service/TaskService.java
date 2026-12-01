@@ -52,7 +52,7 @@ public class TaskService {
         Pageable pageable = PageRequest.of(
                 pageNumber,
                 pageSize,
-                Sort.by(Sort.Direction.DESC, "id")
+                Sort.by(Sort.Direction.ASC, "id")
         );
         Specification<TaskEntity> specification = Specification.allOf(
                 TaskSpecification.isActive(),

@@ -14,6 +14,7 @@ import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.domain.Sort;
+import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
@@ -24,10 +25,12 @@ public class UserService {
 
     private final UserRepository userRepository;
     private final UserMapper userConverter;
+    private final PasswordEncoder passwordEncoder;
 
-    public UserService(UserRepository userRepository, UserMapper userConverter) {
+    public UserService(UserRepository userRepository, UserMapper userConverter, PasswordEncoder passwordEncoder) {
         this.userRepository = userRepository;
         this.userConverter = userConverter;
+        this.passwordEncoder = passwordEncoder;
     }
 
     public void saveUser(AddUserRequestDto requestDto) {
@@ -42,7 +45,10 @@ public class UserService {
             throw new UserAlreadyExistsException("Email already exists");
         }
 
-        userRepository.save(userConverter.toEntityFromAddUserRequestDto(requestDto));
+        UserEntity entity = userConverter.toEntityFromAddUserRequestDto(requestDto);
+        entity.setPassword(passwordEncoder.encode(requestDto.getPassword()));
+
+        userRepository.save(entity);
     }
 
     public void updateUser(Integer id, UpdateUserRequestDto requestDto) {

@@ -22,7 +22,7 @@ public class UserController {
         this.service = service;
     }
 
-    @PostMapping
+    @PostMapping("/register")
     @ResponseStatus(HttpStatus.CREATED)
     public void saveUser(@RequestBody @Valid AddUserRequestDto requestDto) {
         service.saveUser(requestDto);
@@ -37,7 +37,6 @@ public class UserController {
     }
 
     @GetMapping
-    @PreAuthorize("hasRole('ROLE_ADMIN')")
     public PageResponseDto<AllUserResponseDto> getAll(
             @RequestParam(defaultValue = "0")  int pageNumber,
             @RequestParam(defaultValue = "10") int pageSize

@@ -13,7 +13,6 @@ public class UserMapper {
     public UserEntity toEntityFromAddUserRequestDto(AddUserRequestDto requestDto) {
         UserEntity entity = new UserEntity();
         entity.setUsername(requestDto.getUsername().trim().toLowerCase());
-        entity.setPassword(requestDto.getPassword());
         entity.setEmail(requestDto.getEmail().trim().toLowerCase());
         entity.setFirstName(null);
         entity.setLastName(null);

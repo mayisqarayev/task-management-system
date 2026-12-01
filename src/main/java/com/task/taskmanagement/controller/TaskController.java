@@ -23,7 +23,6 @@ public class TaskController {
     }
 
     @GetMapping
-    @PreAuthorize("hasRole('ROLE_USER')")
     public PageResponseDto<AllTasksResponseDto> getAll(
             @RequestParam(defaultValue = "0") int pageNumber,
             @RequestParam(defaultValue = "10") int pageSize,
