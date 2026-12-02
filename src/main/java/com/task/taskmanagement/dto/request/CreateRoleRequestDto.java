@@ -1,5 +1,6 @@
 package com.task.taskmanagement.dto.request;
 
+import jakarta.validation.constraints.NotBlank;
 import lombok.AccessLevel;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
@@ -11,5 +12,6 @@ import lombok.experimental.FieldDefaults;
 @AllArgsConstructor
 @FieldDefaults(level = AccessLevel.PRIVATE)
 public class CreateRoleRequestDto {
+    @NotBlank(message = "Role name can not be blank")
     String roleName;
 }

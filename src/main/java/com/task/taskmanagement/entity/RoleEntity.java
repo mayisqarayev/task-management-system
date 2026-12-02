@@ -19,5 +19,6 @@ public class RoleEntity implements GrantedAuthority {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     Integer id;
+    @Column(name = "authority", length = 20, nullable = false, unique = true)
     String authority;
 }

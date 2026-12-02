@@ -23,6 +23,7 @@ public class TaskController {
     }
 
     @GetMapping
+    @PreAuthorize("hasAnyRole('ROLE_ADMIN', 'ROLE_USER')")
     public PageResponseDto<AllTasksResponseDto> getAll(
             @RequestParam(defaultValue = "0") int pageNumber,
             @RequestParam(defaultValue = "10") int pageSize,
@@ -33,17 +34,20 @@ public class TaskController {
     }
 
     @GetMapping("/{id}")
+    @PreAuthorize("hasAnyRole('ROLE_ADMIN', 'ROLE_USER')")
     public TaskResponseDto getById(@PathVariable Integer id) {
         return service.getById(id);
     }
 
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
+    @PreAuthorize("hasAnyRole('ROLE_ADMIN', 'ROLE_USER')")
     public void saveTask(@RequestBody @Valid AddTaskRequestDto requestDto) {
         service.saveTask(requestDto);
     }
 
     @PatchMapping("/assignee/{id}/{assigneeId}")
+    @PreAuthorize("hasAnyRole('ROLE_ADMIN', 'ROLE_USER')")
     public void changeAssignee(
             @PathVariable Integer id,
             @PathVariable Integer assigneeId)
@@ -52,6 +56,7 @@ public class TaskController {
     }
 
     @PatchMapping("/status/{id}")
+    @PreAuthorize("hasAnyRole('ROLE_ADMIN', 'ROLE_USER')")
     public void changeStatus(
             @PathVariable Integer id,
             @RequestBody @Valid ChangeTaskStatusRequestDto requestDto
@@ -60,12 +65,14 @@ public class TaskController {
     }
 
     @DeleteMapping("/{id}")
+    @PreAuthorize("hasAnyRole('ROLE_ADMIN', 'ROLE_USER')")
     @ResponseStatus(HttpStatus.NO_CONTENT)
     public void deleteById(@PathVariable Integer id) {
         service.deleteById(id);
     }
 
     @PutMapping("/{id}")
+    @PreAuthorize("hasAnyRole('ROLE_ADMIN', 'ROLE_USER')")
     public void updateTask(@PathVariable Integer id,
                            @RequestBody @Valid UpdateTaskRequestDto requestDto) {
         service.updateTask(id, requestDto);

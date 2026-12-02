@@ -3,6 +3,7 @@ package com.task.taskmanagement.service;
 import com.task.taskmanagement.dto.request.CreateRoleRequestDto;
 import com.task.taskmanagement.dto.response.RoleResponseDto;
 import com.task.taskmanagement.entity.RoleEntity;
+import com.task.taskmanagement.exception.RoleNotFoundException;
 import com.task.taskmanagement.repository.RoleRepository;
 import org.springframework.stereotype.Service;
 
@@ -25,7 +26,12 @@ public class RoleService {
 
     public List<RoleResponseDto> getAll() {
         return roleRepository.findAll().stream()
-                .map(entity -> new RoleResponseDto(entity.getAuthority()))
+                .map(entity -> new RoleResponseDto(entity.getId(), entity.getAuthority()))
                 .toList();
+    }
+
+    protected RoleEntity getRoleEntityById(Integer id) {
+        return roleRepository.findById(id)
+                .orElseThrow(() -> new RoleNotFoundException("Role not found"));
     }
 }

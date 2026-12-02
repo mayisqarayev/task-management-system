@@ -14,7 +14,7 @@ import java.util.Set;
 @Table(name = "users")
 @Getter
 @Setter
-@ToString(exclude ={"password"})
+@ToString(exclude ={"password", "roles"})
 @EqualsAndHashCode(onlyExplicitlyIncluded = true)
 @FieldDefaults(level = AccessLevel.PRIVATE)
 @AllArgsConstructor

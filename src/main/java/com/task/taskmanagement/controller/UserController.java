@@ -24,11 +24,13 @@ public class UserController {
 
     @PostMapping("/register")
     @ResponseStatus(HttpStatus.CREATED)
+    @PreAuthorize("hasRole('ROLE_ADMIN')")
     public void saveUser(@RequestBody @Valid AddUserRequestDto requestDto) {
         service.saveUser(requestDto);
     }
 
     @PutMapping("/{id}")
+    @PreAuthorize("hasAnyRole('ROLE_ADMIN', 'ROLE_USER')")
     public void updateUser(
            @PathVariable Integer id,
            @RequestBody @Valid UpdateUserRequestDto requestDto
@@ -37,6 +39,7 @@ public class UserController {
     }
 
     @GetMapping
+    @PreAuthorize("hasRole('ROLE_ADMIN')")
     public PageResponseDto<AllUserResponseDto> getAll(
             @RequestParam(defaultValue = "0")  int pageNumber,
             @RequestParam(defaultValue = "10") int pageSize
@@ -45,18 +48,21 @@ public class UserController {
     }
 
     @DeleteMapping("/{id}")
+    @PreAuthorize("hasRole('ROLE_ADMIN')")
     @ResponseStatus(HttpStatus.NO_CONTENT)
     public void deleteUserById(@PathVariable Integer id) {
         service.deleteUserById(id);
     }
 
     @PatchMapping("/{id}")
+    @PreAuthorize("hasRole('ROLE_ADMIN')")
     @ResponseStatus(HttpStatus.NO_CONTENT)
     public void activateUserById(@PathVariable Integer id) {
         service.activateUserById(id);
     }
 
     @PatchMapping("/password/{id}")
+    @PreAuthorize("hasAnyRole('ROLE_ADMIN', 'ROLE_USER')")
     public void changePassword(
             @PathVariable Integer id,
             @RequestBody @Valid ChangePasswordRequestDto requestDto
@@ -65,6 +71,7 @@ public class UserController {
     }
 
     @GetMapping("/{id}")
+    @PreAuthorize("hasAnyRole('ROLE_ADMIN', 'ROLE_USER')")
     public UserResponseDto getUserById(@PathVariable Integer id) {
         return service.getUserById(id);
     }
