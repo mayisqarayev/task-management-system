@@ -12,9 +12,6 @@ import lombok.experimental.FieldDefaults;
 @AllArgsConstructor
 @FieldDefaults(level = AccessLevel.PRIVATE)
 public class ChangeRoleRequestDto {
-
-    @NotNull(message = "User id can not be null")
-    Integer userId;
     @NotNull(message = "Role id can not be null")
     Integer roleId;
 }

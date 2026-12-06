@@ -6,4 +6,5 @@ import org.springframework.stereotype.Repository;
 
 @Repository
 public interface UserRoleRepository extends JpaRepository<UserRoleEntity, Integer> {
+    boolean existsByUser_IdAndRole_Id(Integer id, Integer id1);
 }

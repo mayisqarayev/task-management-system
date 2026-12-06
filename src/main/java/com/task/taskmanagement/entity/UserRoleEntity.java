@@ -20,6 +20,7 @@ public class UserRoleEntity {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @EqualsAndHashCode.Include
     Integer id;
 
     @ManyToOne(fetch = FetchType.LAZY)

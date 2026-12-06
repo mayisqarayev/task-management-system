@@ -2,10 +2,6 @@ package com.task.taskmanagement.controller;
 
 import com.task.taskmanagement.dto.request.AssignRoleRequestDto;
 import com.task.taskmanagement.dto.request.ChangeRoleRequestDto;
-import com.task.taskmanagement.entity.RoleEntity;
-import com.task.taskmanagement.entity.UserEntity;
-import com.task.taskmanagement.entity.UserRoleEntity;
-import com.task.taskmanagement.exception.UserRoleNotFoundException;
 import com.task.taskmanagement.service.UserRoleService;
 import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;

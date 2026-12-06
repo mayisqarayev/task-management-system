@@ -7,7 +7,7 @@ import com.task.taskmanagement.dto.request.UpdateUserRequestDto;
 import com.task.taskmanagement.dto.response.PageResponseDto;
 import com.task.taskmanagement.dto.response.UserResponseDto;
 import com.task.taskmanagement.entity.UserEntity;
-import com.task.taskmanagement.exception.*;
+import com.task.taskmanagement.exception.user.*;
 import com.task.taskmanagement.mapper.UserMapper;
 import com.task.taskmanagement.repository.UserRepository;
 import org.springframework.data.domain.Page;
@@ -16,6 +16,7 @@ import org.springframework.data.domain.Pageable;
 import org.springframework.data.domain.Sort;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.util.List;
 import java.util.stream.Collectors;
@@ -121,19 +122,19 @@ public class UserService {
         userRepository.save(entity);
     }
 
+    @Transactional
     public void changePassword(Integer id, ChangePasswordRequestDto requestDto) {
         UserEntity entity = getUserEntityById(id);
 
-        if(!entity.getPassword().equals(requestDto.getOldPassword())) {
+        if(!passwordEncoder.matches(entity.getPassword(), requestDto.getOldPassword())) {
             throw new InvalidChangePasswordException("Old password incorrect");
         }
 
-        if(requestDto.getNewPassword().equals(entity.getPassword())) {
+        if(passwordEncoder.matches(entity.getPassword(), requestDto.getNewPassword())) {
             throw new InvalidChangePasswordException("Old and new password can not be equal");
         }
 
         entity.setPassword(requestDto.getNewPassword());
-        userRepository.save(entity);
     }
 
     public UserResponseDto getUserById(Integer id) {

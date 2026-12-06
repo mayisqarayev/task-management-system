@@ -1,4 +1,4 @@
-package com.task.taskmanagement.exception;
+package com.task.taskmanagement.exception.role;
 
 public class RoleNotFoundException extends RuntimeException {
     public RoleNotFoundException(String message) {

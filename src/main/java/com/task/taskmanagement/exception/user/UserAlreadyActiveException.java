@@ -1,4 +1,4 @@
-package com.task.taskmanagement.exception;
+package com.task.taskmanagement.exception.user;
 
 public class UserAlreadyActiveException extends RuntimeException {
     public UserAlreadyActiveException(String message) {

@@ -1,12 +1,20 @@
 package com.task.taskmanagement.exception;
 
 
+import com.task.taskmanagement.exception.role.RoleNotFoundException;
+import com.task.taskmanagement.exception.task.InvalidTaskModificationException;
+import com.task.taskmanagement.exception.task.TaskAlreadyDeletedException;
+import com.task.taskmanagement.exception.task.TaskAlreadyExistsException;
+import com.task.taskmanagement.exception.task.TaskNotFoundException;
+import com.task.taskmanagement.exception.user.*;
+import com.task.taskmanagement.exception.user_role.UserRoleNotFoundException;
 import jakarta.servlet.http.HttpServletRequest;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.converter.HttpMessageNotReadableException;
 import org.springframework.security.authorization.AuthorizationDeniedException;
+import org.springframework.security.core.AuthenticationException;
 import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.ResponseStatus;
@@ -240,6 +248,18 @@ public class GlobalExceptionHandler {
         response.put("status", 400);
         response.put("timestamp", LocalDateTime.now());
 
+        return response;
+    }
+
+    @ExceptionHandler(AuthenticationException.class)
+    @ResponseStatus(HttpStatus.UNAUTHORIZED)
+    public Map<String, Object> handleAuthentication(AuthenticationException ex,
+                                                    HttpServletRequest request) {
+        Map<String, Object> response = new LinkedHashMap<>();
+        response.put("path", request.getRequestURI());
+        response.put("message", "Invalid credentials");
+        response.put("status", 401);
+        response.put("timestamp", LocalDateTime.now());
         return response;
     }
 
