@@ -55,6 +55,6 @@ public class UserRoleService {
         UserRoleEntity entity = repository.findById(id)
                 .orElseThrow(() -> new UserRoleNotFoundException("User role not found"));
 
-        repository.deleteById(id);
+        repository.delete(entity);
     }
 }

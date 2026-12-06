@@ -1,12 +1,14 @@
 package com.task.taskmanagement.exception;
 
 
+import com.task.taskmanagement.exception.role.RoleAlreadyExistsException;
 import com.task.taskmanagement.exception.role.RoleNotFoundException;
 import com.task.taskmanagement.exception.task.InvalidTaskModificationException;
 import com.task.taskmanagement.exception.task.TaskAlreadyDeletedException;
 import com.task.taskmanagement.exception.task.TaskAlreadyExistsException;
 import com.task.taskmanagement.exception.task.TaskNotFoundException;
 import com.task.taskmanagement.exception.user.*;
+import com.task.taskmanagement.exception.user_role.UserRoleAlreadyExistsException;
 import com.task.taskmanagement.exception.user_role.UserRoleNotFoundException;
 import jakarta.servlet.http.HttpServletRequest;
 import lombok.extern.slf4j.Slf4j;
@@ -305,6 +307,30 @@ public class GlobalExceptionHandler {
         response.put("status", 404);
         response.put("timestamp", LocalDateTime.now());
 
+        return response;
+    }
+
+    @ExceptionHandler(RoleAlreadyExistsException.class)
+    @ResponseStatus(HttpStatus.CONFLICT)
+    public Map<String, Object> handleRoleAlreadyExists(RoleAlreadyExistsException ex,
+                                                       HttpServletRequest request) {
+        Map<String, Object> response = new LinkedHashMap<>();
+        response.put("path", request.getRequestURI());
+        response.put("message", ex.getMessage());
+        response.put("status", 409);
+        response.put("timestamp", LocalDateTime.now());
+        return response;
+    }
+
+    @ExceptionHandler(UserRoleAlreadyExistsException.class)
+    @ResponseStatus(HttpStatus.CONFLICT)
+    public Map<String, Object> handleUserRoleAlreadyExists(UserRoleAlreadyExistsException ex,
+                                                           HttpServletRequest request) {
+        Map<String, Object> response = new LinkedHashMap<>();
+        response.put("path", request.getRequestURI());
+        response.put("message", ex.getMessage());
+        response.put("status", 409);
+        response.put("timestamp", LocalDateTime.now());
         return response;
     }
 }

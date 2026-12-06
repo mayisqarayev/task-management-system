@@ -126,15 +126,15 @@ public class UserService {
     public void changePassword(Integer id, ChangePasswordRequestDto requestDto) {
         UserEntity entity = getUserEntityById(id);
 
-        if(!passwordEncoder.matches(entity.getPassword(), requestDto.getOldPassword())) {
+        if (!passwordEncoder.matches(requestDto.getOldPassword(), entity.getPassword())) {
             throw new InvalidChangePasswordException("Old password incorrect");
         }
 
-        if(passwordEncoder.matches(entity.getPassword(), requestDto.getNewPassword())) {
+        if (passwordEncoder.matches(requestDto.getNewPassword(), entity.getPassword())) {
             throw new InvalidChangePasswordException("Old and new password can not be equal");
         }
 
-        entity.setPassword(requestDto.getNewPassword());
+        entity.setPassword(passwordEncoder.encode(requestDto.getNewPassword()));
     }
 
     public UserResponseDto getUserById(Integer id) {

@@ -30,7 +30,7 @@ public class RoleService {
         }
 
         RoleEntity entity = new RoleEntity();
-        entity.setAuthority(requestDto.getRoleName());
+        entity.setAuthority(name);
         roleRepository.save(entity);
     }
 
